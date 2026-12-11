@@ -2,74 +2,36 @@
 // Write a program to develop calculator for arithmetic operations (Use concept of switch case, do-while loop)  
 
 import java.util.Scanner;
+
 public class Calculator {
     public static void main(String[] args) {
-    Scanner sc = new Scanner(System.in);
-         int choice;
-        double num1, num2, result;
+        Scanner sc = new Scanner(System.in);
+        int ch;
+
         do {
-            System.out.println("\n===== CALCULATOR =====");
-            System.out.println("1. Addition");
-            System.out.println("2. Subtraction");
-            System.out.println("3. Multiplication");
-            System.out.println("4. Division");
-            System.out.println("5. Exit");
+            System.out.println("\n1.Add 2.Sub 3.Mul 4.Div 5.Exit");
+            System.out.print("Enter choice: ");
+            ch = sc.nextInt();
 
-            System.out.print("Enter your choice: ");
-            choice = sc.nextInt();
-            switch (choice) {
-                case 1:
-                    System.out.print("Enter first number: ");
-                    num1 = sc.nextDouble();
-                    System.out.print("Enter second number: ");
-                    num2 = sc.nextDouble();
-                    result = num1 + num2;
-                    System.out.println("Addition = " + result);
-                    break;
+            if (ch == 5) {
+                System.out.println("Exiting...");
+            } else {
+                System.out.print("Enter two numbers: ");
+                double a = sc.nextDouble();
+                double b = sc.nextDouble();
 
-                case 2:
-                    System.out.print("Enter first number: ");
-                    num1 = sc.nextDouble();
-                    System.out.print("Enter second number: ");
-                    num2 = sc.nextDouble();
-
-                    result = num1 - num2;
-                    System.out.println("Subtraction = " + result);
-                    break;
-
-                case 3:
-                    System.out.print("Enter first number: ");
-                    num1 = sc.nextDouble();
-                    System.out.print("Enter second number: ");
-                    num2 = sc.nextDouble();
-
-                    result = num1 * num2;
-                    System.out.println("Multiplication = " + result);
-                    break;
-
-                case 4:
-                    System.out.print("Enter first number: ");
-                    num1 = sc.nextDouble();
-                    System.out.print("Enter second number: ");
-                    num2 = sc.nextDouble();
-
-                    if (num2 != 0) {
-                        result = num1 / num2;
-                        System.out.println("Division = " + result);
-                    } else {
-                        System.out.println("Division by zero is not possible.");
-                    }
-                    break;
-
-                case 5:
-                    System.out.println("Thank You!");
-                    break;
-
-                default:
-                    System.out.println("Invalid Choice!");
+                switch (ch) {
+                    case 1: System.out.println("Ans = " + (a + b)); break;
+                    case 2: System.out.println("Ans = " + (a - b)); break;
+                    case 3: System.out.println("Ans = " + (a * b)); break;
+                    case 4:
+                        if (b != 0) System.out.println("Ans = " + (a / b));
+                        else System.out.println("Cannot divide by 0");
+                        break;
+                    default: System.out.println("Invalid choice");
+                }
             }
-
-        } while (choice != 5);
+        } while (ch != 5);
 
         sc.close();
     }
